@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block sidebar %}
+<div class="flex flex-col h-full w-full bg-[#0f172a]">
+    <div class="p-8 flex-grow flex flex-col items-center justify-center text-center">
+        <div class="mb-6 text-blue-500 bg-blue-500/10 w-fit rounded-xl p-6 shadow-sm border border-blue-500/20">
+            <i class="fa-solid fa-arrow-right-arrow-left text-[60px]"></i>
+        </div>
+        <h2 class="text-[26px] font-bold text-white mb-4">{{ tool.title }}</h2>
+        <p class="text-[15px] text-slate-400 leading-relaxed">Convert your ZIP archive into a compressed RAR format.</p>
+    </div>
+
+    <div class="p-6 mt-auto border-t border-slate-800 bg-[#1e293b]">
+        <button type="submit" class="w-full bg-[#e5322d] text-white font-bold py-5 rounded-lg text-[20px] flex items-center justify-center gap-3 shadow-[0_5px_15px_rgba(229,50,45,0.4)] hover:bg-[#cc2b26] transition hover:scale-[1.02]">
+            Convert to RAR <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+    window.toolConfig = { 
+        minFiles: 1, 
+        maxFiles: 1, 
+        progressText: 'Converting ZIP to RAR...', 
+        successTitle: 'Conversion Successful!', 
+        btnText: 'Download RAR' 
+    };
+    
+    const downloadBtn = document.getElementById('download-btn');
+    if (downloadBtn) {
+        downloadBtn.innerHTML = '<i class="fa-solid fa-file-archive text-3xl"></i> <span id="download-btn-text">Download RAR</span>';
+    }
+{% endblock %}
