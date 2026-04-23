@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block sidebar %}
+<div class="flex flex-col h-full w-full bg-[#0f172a]">
+    <div class="p-8 flex-grow flex flex-col items-center justify-center text-center">
+        <div class="mb-6 text-[#d946ef] bg-[#d946ef]/10 w-fit rounded-xl p-6 shadow-sm border border-slate-700/50">
+            <i class="fa-solid fa-unlock text-[60px]"></i>
+        </div>
+        <h2 class="text-[26px] font-bold text-white mb-4">{{ tool.title }}</h2>
+        <p class="text-[15px] text-slate-400 leading-relaxed">{{ tool.desc }}</p>
+    </div>
+
+    <div class="p-6 mt-auto border-t border-slate-800 bg-[#1e293b]">
+        <div class="mb-4 text-left">
+            <label class="block text-slate-300 text-sm font-bold mb-2">Archive Password</label>
+            <input type="password" name="password" required placeholder="Enter archive password..." class="w-full bg-[#0f172a] border border-slate-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:border-[#d946ef] transition">
+        </div>
+        <button type="submit" class="w-full bg-[#e5322d] text-white font-bold py-5 rounded-lg text-[20px] flex items-center justify-center gap-3 shadow-[0_5px_15px_rgba(229,50,45,0.4)] hover:bg-[#cc2b26] transition hover:scale-[1.02]">
+            Process <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+    window.toolConfig = { 
+        minFiles: 1, 
+        maxFiles: 0, 
+        progressText: 'Processing...', 
+        successTitle: 'Done!', 
+        btnText: 'Download' 
+    };
+    
+    const downloadBtn = document.getElementById('download-btn');
+    if (downloadBtn) {
+        downloadBtn.innerHTML = '<i class="fa-solid fa-download text-3xl"></i> <span id="download-btn-text">Download</span>';
+    }
+{% endblock %}
